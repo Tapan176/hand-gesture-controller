@@ -1,29 +1,46 @@
-# Model weights and checkpoints (host on Hugging Face / GitHub Releases instead)
+# Model weights and checkpoints (download with scripts/download_weights.py)
 *.pth
 *.pt
 *.onnx
 *.h5
+*.task
 models/*
 !models/README.md
 
-# Datasets and generated data
+# Datasets and generated data (20BN-Jester is research-use: never redistribute)
 20BN-Jester*/
 data/
 results/
 *.csv
 *.zip
 *.mp4
+*.avi
+*.mov
+
+# Test fixtures are small recorded landmark sequences (JSON), the only data allowed in git
+!tests/fixtures/
+!tests/fixtures/**/*.json
 
 # Secrets
 .env
+.env.*
 kaggle.json
+*.key
+*.pem
 
 # Python / tooling
 __pycache__/
 *.pyc
+*.egg-info/
+dist/
+build/
 .venv/
 venv/
 .ipynb_checkpoints/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 .idea/
 .vscode/
