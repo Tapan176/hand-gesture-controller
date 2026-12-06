@@ -3,9 +3,11 @@
 Control your computer, and later an Android phone, with hand gestures from an ordinary
 webcam. CPU only, no cloud, no model training required.
 
-<!-- Replace with a recording: gesturectl run --backend dryrun, screen-capture, save as docs/demo.gif -->
 ![demo](docs/demo.gif)
-*(demo GIF placeholder)*
+
+*Synthetic hands from `tests/fixtures/` replayed through the real pipeline in dry-run. This is
+not a camera recording; replace `docs/demo.gif` with a screen capture of `gesturectl run` once
+you have one. Regenerate the placeholder with `python scripts/make_demo_gif.py` (needs Pillow).*
 
 - **Pointer, click, right-click, drag and drop** with the index finger and pinches
 - **Alt+Tab, browser tab switch, scroll, volume, zoom, show desktop** with hand poses and motion
