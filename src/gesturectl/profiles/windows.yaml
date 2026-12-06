@@ -1,0 +1,79 @@
+# gesturectl default profile for Windows. Your own file is merged over this one:
+# set a key to `null` to remove a default binding. Unknown keys are errors.
+#
+# Coordinates are in the user's (mirrored) view. "swipe right" = your hand moves to your right.
+
+safety:
+  kill_switch: ctrl+alt+q   # press again to re-arm; you must then engage again
+  min_confidence: 0.6       # below this the hand is ignored: no input at all
+  hand: Right               # Right | Left | Any
+  hand_lost_grace_s: 0.3    # hand missing longer than this releases everything
+  engage_hold_s: 1.0        # hold an open palm to engage
+  disengage_hold_s: 1.0     # hold a fist to disengage
+  start_engaged: false
+
+pointer:
+  box: [0.2, 0.15, 0.8, 0.7]  # part of the camera frame that maps to the whole screen
+  smoothing: {min_cutoff: 1.5, beta: 15.0, d_cutoff: 1.0}
+  anchor_lookback_s: 0.2      # clicks land where the pointer was just before the pinch
+
+pose:
+  extend_ratio: 1.15
+  thumb_spread: 0.6
+  hold_s: 0.15
+
+pinch:
+  # Thumb-to-fingertip distance in palm sizes. (Not `on`/`off`: YAML reads those as booleans.)
+  close_below: 0.28   # a pinch starts below this
+  open_above: 0.45    # ...and ends above this larger value (hysteresis)
+  confirm_s: 0.04
+  release_s: 0.06
+  drag_hold_s: 0.35   # pinch held at least this long becomes a drag
+
+swipe:
+  window_s: 0.4
+  min_disp: 0.15
+  min_speed: 0.7
+  dominance: 2.0
+  cooldown_s: 0.5
+  opposite_cooldown_s: 1.0   # ignores the hand's return stroke
+  directions:
+    peace: [left, right]
+    three: [left, right]
+    open: [left, right, up, down]
+
+axis:
+  scroll_step: 0.03
+  volume_step: 0.04
+  zoom_step: 0.05
+
+# event -> action. See README for the full list of events and actions.
+bindings:
+  # Pointer, click, drag and drop
+  pointer_move: {action: pointer}
+  click_left: {action: click, button: left}      # quick pinch thumb + index
+  click_right: {action: click, button: right}    # quick pinch thumb + middle
+  drag_start: {action: button_down, button: left}  # pinch and hold
+  drag_end: {action: button_up, button: left}
+  drag_cancel: {action: drag_cancel}               # hand lost mid-drag: Esc, then release
+
+  # Switch app: three fingers up, swipe. Alt stays held until you drop the pose.
+  three_swipe_right: {action: hold_hotkey, hold: [alt], keys: [tab], timeout_s: 1.5}
+  three_swipe_left: {action: hold_hotkey, hold: [alt], keys: [shift, tab], timeout_s: 1.5}
+  exit_three: {action: release_holds}
+
+  # Switch browser tab: two fingers up, swipe
+  peace_swipe_right: {action: hotkey, keys: [ctrl, tab]}
+  peace_swipe_left: {action: hotkey, keys: [ctrl, shift, tab]}
+
+  # Scroll: two fingers up, move the hand up or down
+  scroll: {action: scroll, scale: 2}
+
+  # Volume: thumb and pinky out ("shaka"), move the hand up or down
+  volume: {action: axis_key, positive: volume_up, negative: volume_down}
+
+  # Zoom: index and pinky out ("horns"), move the hand up or down (Ctrl + wheel)
+  zoom: {action: scroll_modifier, modifier: ctrl, scale: 1}
+
+  # Show desktop: open palm, quick flick downward
+  open_swipe_down: {action: hotkey, keys: [win, d]}

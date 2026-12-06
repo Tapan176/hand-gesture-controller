@@ -1,0 +1,37 @@
+# gesturectl default profile for an Android phone over ADB (`adb shell input`).
+# Discrete actions only: ADB costs roughly 50-150 ms per call, far too slow for a live pointer.
+# Taps land where the pointer (index finger) was just before the pinch, mapped to the
+# phone screen, so watch the on-screen cursor in the preview window.
+
+safety:
+  kill_switch: ctrl+alt+q
+  min_confidence: 0.6
+  hand: Right
+  hand_lost_grace_s: 0.3
+  engage_hold_s: 1.0
+  disengage_hold_s: 1.0
+  start_engaged: false
+
+pointer:
+  box: [0.2, 0.15, 0.8, 0.7]
+  smoothing: {min_cutoff: 1.5, beta: 15.0, d_cutoff: 1.0}
+  anchor_lookback_s: 0.2
+
+bindings:
+  click_left: {action: tap}                      # quick pinch thumb + index
+  click_right: {action: nav, name: back}         # quick pinch thumb + middle
+
+  # Open palm, flick: system navigation
+  open_swipe_up: {action: nav, name: home}
+  open_swipe_left: {action: nav, name: back}
+  open_swipe_right: {action: nav, name: recents}
+
+  # Two fingers up, swipe: swipe the phone screen (pages, carousels)
+  peace_swipe_left: {action: swipe, direction: left}
+  peace_swipe_right: {action: swipe, direction: right}
+
+  # Two fingers up, move up/down: scroll (finger swipes the opposite way of the hand)
+  scroll: {action: axis_swipe, positive: up, negative: down, distance: 0.3}
+
+  # Thumb + pinky out, move up/down: volume
+  volume: {action: axis_nav, positive: volume_up, negative: volume_down}
