@@ -130,7 +130,7 @@ def cmd_run(args: argparse.Namespace) -> int:
 def cmd_benchmark_jester(args: argparse.Namespace) -> int:
     from gesturectl import jester_benchmark
 
-    sys.argv = ["jester_benchmark", *args.rest]
+    sys.argv = ["jester_benchmark", *args.rest]  # forwarded, e.g. --iters 5 --threads 4
     jester_benchmark.main()
     return 0
 
@@ -175,13 +175,17 @@ def build_parser() -> argparse.ArgumentParser:
     chk.set_defaults(func=cmd_check_config)
 
     jb = sub.add_parser("benchmark-jester", help="CPU latency of the optional Jester model")
-    jb.add_argument("rest", nargs=argparse.REMAINDER)
     jb.set_defaults(func=cmd_benchmark_jester)
     return p
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args, extra = parser.parse_known_args(argv)
+    if args.command == "benchmark-jester":
+        args.rest = extra  # options are forwarded to the benchmark's own parser
+    elif extra:
+        parser.error(f"unrecognized arguments: {' '.join(extra)}")
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO, format="%(levelname)s %(message)s"
     )

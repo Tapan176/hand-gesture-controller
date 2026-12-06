@@ -35,7 +35,7 @@ train = [
     "seaborn",
     "kagglehub",
 ]
-dev = ["pytest>=8", "pytest-cov", "ruff>=0.6", "mypy>=1.10", "types-PyYAML"]
+dev = ["pytest>=8.2", "pytest-cov", "ruff>=0.6", "mypy>=1.10", "types-PyYAML"]
 
 [project.scripts]
 gesturectl = "gesturectl.cli:main"

@@ -143,7 +143,7 @@ def test_fail_safe_in_the_backend_kills_input_and_releases() -> None:
 
 
 def test_overlay_draws_without_error() -> None:
-    pytest.importorskip("cv2")
+    pytest.importorskip("cv2", exc_type=ImportError)
     from gesturectl.overlay import OverlayState, Stats, draw
 
     s = Scenario().run("point", 0.1)
@@ -237,3 +237,14 @@ def test_fps_is_frames_over_time_not_mean_inverse_interval() -> None:
         t += 0.01 if i % 2 else 0.0567
         st.update(5.0, 1.0, t)
     assert 28.0 < st.fps < 32.0  # averaging 1/gap would report ~55
+
+
+def test_cli_rejects_unknown_arguments_but_forwards_benchmark_options(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    with pytest.raises(SystemExit):
+        cli.main(["check-config", "--bogus"])
+    seen: list[str] = []
+    monkeypatch.setattr(cli, "cmd_benchmark_jester", lambda a: seen.extend(a.rest) or 0)
+    parser_args = cli.build_parser().parse_known_args(["benchmark-jester", "--iters", "1"])
+    assert parser_args[1] == ["--iters", "1"]

@@ -1,12 +1,25 @@
-# Model weights (not tracked by git)
+# Model files (never tracked by git)
 
-Put these files here by hand. They are in your Google Drive at `Backup/gesture/`.
+Everything in this folder except this README is ignored by `.gitignore`.
 
 | File | Size | Needed for |
 |---|---|---|
-| `jesture_best.pth` | 125 MB | Inference and the control app (state_dict of R(2+1)D-18, 27 classes) |
-| `jesture_checkpoint.pth` | 376 MB | Only to resume training (also holds optimizer state) |
+| `hand_landmarker.task` | 7.8 MB | **Required.** MediaPipe hand tracking. |
+| `jesture_best.pth` | 125 MB | Optional. Jester R(2+1)D-18 weights (27 classes). Not used by the app; see the README for why. |
+| `jesture_checkpoint.pth` | 376 MB | Only to resume training (also holds optimizer state). |
 
-Drive links:
+Download the required model:
 
-Publish them for others via a GitHub Release or Hugging Face, and download them from a script in the repo.
+```
+python scripts/download_weights.py
+```
+
+Optional Jester weights, from a direct-download URL you host (a GitHub Release asset or a
+Hugging Face `/resolve/` link; a Google Drive "view" link will not work):
+
+```
+python scripts/download_weights.py --jester --url https://... [--sha256 <hex>]
+```
+
+The URL and checksum can also be provided as `GESTURECTL_JESTER_URL` and
+`GESTURECTL_JESTER_SHA256`.

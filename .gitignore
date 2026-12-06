@@ -44,3 +44,7 @@ venv/
 htmlcov/
 .idea/
 .vscode/
+
+# Local working notes (kept on disk, not published)
+IMPORT_NOTES.md
+CLAUDE_CODE_PROMPT.md
