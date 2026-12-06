@@ -26,6 +26,16 @@ class Pipeline:
         """Thread-safe: called from the global hotkey listener. Toggles kill / re-arm."""
         self._kill_requested.set()
 
+    def kill_now(self, t: float) -> list[GestureEvent]:
+        """Kill (never toggles back). Used when the OS fail-safe fires."""
+        if self.safety.killed:
+            return []
+        events = self.safety.kill(t) + self.recognizer.lose(t)
+        for ev in events:
+            self.executor.handle(ev)
+        self.executor.release_all()
+        return events
+
     def step(self, hand: Hand | None, t: float) -> list[GestureEvent]:
         events: list[GestureEvent] = []
         if self._kill_requested.is_set():
